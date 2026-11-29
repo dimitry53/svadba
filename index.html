@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свадьба Димитрия и Ксении</title>
+  <style>
+    /* Добавили шрифт Great Vibes для имен и легкие декоративные шрифты */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');
+
+    :root {
+      font-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Нежный светло-зеленый фон с легким акварельным градиентом */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f2f6f2;
+      background-image: radial-gradient(circle at 10% 20%, #e4ebe1 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, #e4ebe1 0%, transparent 40%);
+      color: #3a2e2a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+
+    body.voice-mode {
+      font-size: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 40px rgba(100, 130, 100, 0.15);
+      max-width: 42rem;
+      width: 100%;
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 1px solid #dbe6d9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Декоративные веточки по углам (сделаны на CSS и SVG, не весят ничего) */
+    .leaf-corner {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .leaf-tl { top: -10px; left: -10px; transform: rotate(0deg); }
+    .leaf-tr { top: -10px; right: -10px; transform: rotate(90deg); }
+    .leaf-bl { bottom: -10px; left: -10px; transform: rotate(-90deg); }
+    .leaf-br { bottom: -10px; right: -10px; transform: rotate(180deg); }
+
+    body.voice-mode .card {
+      padding: 2rem 1.5rem;
+    }
+
+    /* Красивые имена */
+    .names-block {
+      margin: 1.5rem 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .names-block .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: #7b9670;
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    .names-block h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #5a7a52; /* Благородный зеленый */
+      font-weight: normal;
+      line-height: 1;
+    }
+
+    .couple {
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .couple img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ornament {
+      font-size: 1.2rem;
+      color: #9cb590;
+      letter-spacing: 0.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Заголовок для гостя */
+    #greeting-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: #5a7a52;
+      font-size: 1.6rem;
+      margin-bottom: 0.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: #5a7a52;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      min-height: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .invitation-text {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #4a4a4a;
+      position: relative;
+      z-index: 2;
+    }
+
+    .invitation-text p {
+      margin-bottom: 0.8rem;
+    }
+
+    /* Блок с датой в зеленых тонах */
+    .details {
+      background: #f7faf7;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      text-align: left;
+      font-size: 1rem;
+      border: 1px dashed #b0c7a8;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(100, 130, 100, 0.08);
+    }
+
+    .details p {
+      margin-bottom: 0.6rem;
+    }
+
+    .details strong {
+      color: #5a7a52;
+    }
+
+    .details::before, .details::after {
+      content: "•";
+      position: absolute;
+      top: 50%;
+      font-size: 2rem;
+      color: #b0c7a8;
+      transform: translateY(-50%);
+    }
+    .details::before { left: -12px; }
+    .details::after { right: -12px; }
+
+    /* Форма RSVP */
+    .rsvp-form {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #b0c7a8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rsvp-form h2 {
+      font-size: 1.3rem;
+      color: #5a7a52;
+      margin-bottom: 0.5rem;
+      font-weight: normal;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .rsvp-form p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .rsvp-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .rsvp-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid #dbe6d9;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1rem;
+    }
+
+    .rsvp-option:hover {
+      background: #f2f6f2;
+    }
+
+    .rsvp-option input[type="radio"] {
+      width: 1.3rem;
+      height: 1.3rem;
+      accent-color: #5a7a52;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background: #5a7a52;
+      color: #fff;
+      border: none;
+      font-size: 1.1rem;
+      padding: 0.9rem 2rem;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-submit:hover {
+      background: #46613f;
+    }
+
+    /* Панель управления */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #b0c7a8;
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid #b0c7a8;
+      background: #fff;
+      color: #5a7a52;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #f2f6f2;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-speak {
+      background: #5a7a52;
+      color: #fff;
+      border-color: #5a7a52;
+    }
+
+    .btn-speak:hover {
+      background: #46613f;
+    }
+
+    .font-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .font-controls button {
+      padding: 0.7rem 1rem;
+      font-weight: bold;
+    }
+
+    body.voice-mode button {
+      font-size: 1.3rem;
+      padding: 1rem 1.6rem;
+    }
+
+    body.voice-mode .rsvp-form {
+      display: none;
+    }
+
+    #voice-hint {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(58, 46, 42, 0.95);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      font-size: 2rem;
+      line-height: 1.4;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #voice-hint .hint-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.25rem; }
+      .names-block h2 { font-size: 2.8rem; }
+      #greeting-line { font-size: 1.4rem; }
+      .guest-name { font-size: 1.5rem; }
+      #voice-hint { font-size: 1.6rem; }
+      body.voice-mode #voice-hint { font-size: 1.8rem; }
+    }
+
+    .hidden { display: none !important; }
+
+    .options-group {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .options-group.active {
+      display: flex;
+    }
+
+    #thank-you-message {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Стили для конверта (в зеленых тонах) ===== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      background: #f2f6f2;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background: #dbe6d9;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(100, 130, 100, 0.2);
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-wrapper:hover .envelope {
+      transform: translateY(-5px);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 110px solid #c5d6c0;
+      border-radius: 10px 10px 0 0;
+      transform-origin: top;
+      transition: transform 0.6s ease-in-out, z-index 0.6s ease;
+      z-index: 3;
+    }
+
+    .pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #dbe6d9;
+      border-radius: 10px;
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 280px;
+      height: 180px;
+      background: #ffffff;
+      border-radius: 5px;
+      z-index: 1;
+      transition: transform 0.6s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .letter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: #5a7a52;
+      font-style: italic;
+    }
+
+    .seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: #5a7a52;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 4;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: opacity 0.3s ease;
+    }
+
+    .click-hint {
+      margin-top: 2rem;
+      color: #5a7a52;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope.open .letter {
+      transform: translateY(-120px);
+      z-index: 4;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+    }
+
+    #invitation-card {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #invitation-card.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН С КОНВЕРТОМ -->
+  <div id="envelope-overlay">
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">
+          <p>Для вас...</p>
+        </div>
+        <div class="seal">❤</div>
+      </div>
+      <p class="click-hint">Нажмите, чтобы открыть</p>
+    </div>
+  </div>
+
+  <div class="card" id="invitation-card">
+    
+    <!-- Декоративные веточки по углам (SVG) -->
+    <svg class="leaf-corner leaf-tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 C 30 20, 40 40, 20 60 C 15 45, 5 35, 10 10 Z" fill="#9cb590" opacity="0.6"/>
+      <path d="M20 20 C 40 30, 50 50, 30 70 C 25 55, 15 45, 20 20 Z" fill="#b0c7a8" opacity="0.4"/>
+    </svg>
+    <svg class="leaf-corner leaf-tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 C 30 20, 40 40, 20 60 C 15 45, 5 35, 10 10 Z" fill="#9cb590" opacity="0.6"/>
+      <path d="M20 20 C 40 30, 50 50, 30 70 C 25 55, 15 45, 20 20 Z" fill="#b0c7a8" opacity="0.4"/>
+    </svg>
+    <svg class="leaf-corner leaf-bl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 C 30 20, 40 40, 20 60 C 15 45, 5 35, 10 10 Z" fill="#9cb590" opacity="0.6"/>
+      <path d="M20 20 C 40 30, 50 50, 30 70 C 25 55, 15 45, 20 20 Z" fill="#b0c7a8" opacity="0.4"/>
+    </svg>
+    <svg class="leaf-corner leaf-br" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 10 C 30 20, 40 40, 20 60 C 15 45, 5 35, 10 10 Z" fill="#9cb590" opacity="0.6"/>
+      <path d="M20 20 C 40 30, 50 50, 30 70 C 25 55, 15 45, 20 20 Z" fill="#b0c7a8" opacity="0.4"/>
+    </svg>
+
+    <!-- Картинка с женихом и невестой -->
+    <div class="couple">
+      <img src="couple.png" alt="Жених и невеста" />
+    </div>
+
+    <!-- Имена в красивом рукописном шрифте -->
+    <div class="names-block">
+      <h2>Димитрий</h2>
+      <span class="ampersand">и</span>
+      <h2>Ксения</h2>
+    </div>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <!-- Обращение к гостю -->
+    <h1 id="greeting-line">Дорогой</h1>
+    <div class="guest-name" id="guest-name">гость</div>
+
+    <div class="invitation-text" id="invitation-text">
+      <p>С радостью приглашаем Вас разделить с нами самый важный день нашей жизни — день нашей свадьбы.</p>
+      <p>Ваше присутствие станет для нас большой честью и украшением этого праздника.</p>
+    </div>
+
+    <div class="details">
+      <p><strong>Дата:</strong> 15 января 2027 года</p>
+      <p><strong>Время:</strong> 13:10 — сбор гостей,</p>
+      <p>13:40 - 14:00 — церемония,</p>
+      <p>15:00 — венчание,</p>
+      <p>15:40 — трапезная</p>
+      <p><strong>Место:</strong> ЗАГС: ул. Серебрянный Бор, 11,</p>
+      <p>Венчание: ул. Соборная, 24</p>
+    </div>
+
+    <p class="invitation-text" style="text-align:center;">
+     Если Вы решили подумать, будем признательны, если Вы подтвердите своё присутствие до 16 декабря.
+    </p>
+
+    <!-- Форма подтверждения -->
+    <div class="rsvp-form">
+      <h2>Подтвердите присутствие</h2>
+      <p>Пожалуйста, выберите один из вариантов:</p>
+
+      <form action="https://formspree.io/f/xnpdrypd" method="POST" id="rsvp-form-element">
+        <input type="hidden" name="guest_name" id="rsvp-guest-name" value="">
+
+        <div class="rsvp-options" id="rsvp-options-container">
+          
+          <div class="options-group" data-group="single">
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Приду один/одна">
+              <span>Приду</span>
+            </label>
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Не приду">
+              <span>Не приду</span>
+            </label>
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Подумаю">
+              <span>Подумаю</span>
+            </label>
+          </div>
+
+          <div class="options-group" data-group="family">
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Придём всей семьёй" id="radio-family-all">
+              <span>Придём</span>
+            </label>
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Придём, но не все" id="radio-family-partial">
+              <span>Придём, но не все</span>
+            </label>
+            <div class="partial-names" id="partial-names-box" style="display: none; margin-bottom: 0.75rem;">
+              <input type="text" name="who_is_coming" id="who-is-coming" placeholder="Напишите, кто именно придёт..." style="width: 100%; padding: 0.8rem; border: 1px solid #dbe6d9; border-radius: 0.5rem; font-family: inherit; font-size: 1rem;">
+            </div>
+            
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Не придём">
+              <span>Не придём</span>
+            </label>
+            <label class="rsvp-option">
+              <input type="radio" name="attendance" value="Подумаем">
+              <span>Подумаем</span>
+            </label>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit">Отправить ответ</button>
+      </form>
+      
+      <div id="thank-you-message" style="display: none; text-align: center; padding: 2rem 0;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">💌</div>
+        <h2 style="color: #5a7a52; font-size: 1.5rem; margin-bottom: 0.5rem;">Спасибо!</h2>
+        <p style="font-size: 1.1rem; color: #3a2e2a;">Мы получили ваш ответ. Будем с нетерпением ждать встречи!</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-speak" id="btn-speak" aria-label="Прослушать приглашение">
+        🔊 Прослушать
+      </button>
+
+      <div class="font-controls" role="group" aria-label="Размер шрифта">
+        <button id="btn-font-minus" aria-label="Уменьшить шрифт">A−</button>
+        <button id="btn-font-plus" aria-label="Увеличить шрифт">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== 0. Параметры URL ===== */
+    const params = new URLSearchParams(window.location.search);
+    const rawName = params.get('name');
+    const autoVoice = params.get('voice') === '1';
+
+    /* ===== 1. Подстановка имени и умное обращение ===== */
+    const guestNameEl = document.getElementById('guest-name');
+    const greetingLine = document.getElementById('greeting-line');
+    let isPriest = false;
+
+    const customGreeting = params.get('greet');
+
+    if (rawName && rawName.trim()) {
+      const safeName = rawName.trim().replace(/[<>]/g, '');
+      guestNameEl.textContent = safeName;
+
+      if (safeName.toLowerCase().startsWith('отец')) {
+        isPriest = true;
+        greetingLine.textContent = 'Дорогой';
+      } 
+      else if (customGreeting) {
+        greetingLine.textContent = customGreeting;
+      } 
+      else {
+        const nameLower = safeName.toLowerCase();
+        const femaleNames = ['елена', 'елизавета', 'анна', 'мария', 'ира', 'лариса', 'алла', 'лина', 'ксения'];
+        const isFemale = femaleNames.some(fName => nameLower.includes(fName));
+        
+        if (nameLower.includes('семья')) {
+          greetingLine.textContent = 'Дорогая'; 
+        } else if (isFemale) {
+          greetingLine.textContent = 'Дорогая';
+        } else {
+          greetingLine.textContent = 'Дорогой';
+        }
+      }
+    } else {
+      guestNameEl.textContent = 'гость';
+      greetingLine.textContent = 'Дорогой(ая)'; 
+    }
+
+    /* ===== 2. Подстановка имени в форму RSVP и отправка через AJAX ===== */
+    const rsvpNameField = document.getElementById('rsvp-guest-name');
+    if (rsvpNameField) {
+      rsvpNameField.value = guestNameEl.textContent.trim();
+    }
+
+    const rsvpFormElement = document.getElementById('rsvp-form-element');
+    const thankYouMessage = document.getElementById('thank-you-message');
+
+    if (rsvpFormElement) {
+      rsvpFormElement.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const submitBtn = rsvpFormElement.querySelector('.btn-submit');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'Отправка...';
+        submitBtn.disabled = true;
+
+        const formData = new FormData(rsvpFormElement);
+
+        fetch(rsvpFormElement.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(response => {
+          if (response.ok) {
+            rsvpFormElement.style.display = 'none';
+            if (thankYouMessage) thankYouMessage.style.display = 'block';
+            
+            if ('speechSynthesis' in window) {
+              const utter = new SpeechSynthesisUtterance('Спасибо! Мы получили ваш ответ.');
+              utter.lang = 'ru-RU';
+              window.speechSynthesis.speak(utter);
+            }
+          } else {
+            alert('Упс! Что-то пошло не так при отправке. Попробуйте еще раз.');
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+          }
+        })
+        .catch(error => {
+          alert('Ошибка сети. Проверьте интернет-соединение и попробуйте снова.');
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+        });
+      });
+    }
+
+    /* ===== 3. Режим voice=1 ===== */
+    if (autoVoice) {
+      document.body.classList.add('voice-mode');
+    }
+
+    /* ===== 4. Изменение размера шрифта ===== */
+    const root = document.documentElement;
+    const MIN_FONT = 14;
+    const MAX_FONT = 36;
+    const STEP = 2;
+    let currentFont = autoVoice ? 20 : 16;
+
+    function setFontSize(px) {
+      currentFont = Math.min(MAX_FONT, Math.max(MIN_FONT, px));
+      root.style.fontSize = currentFont + 'px';
+    }
+    setFontSize(currentFont);
+
+    document.getElementById('btn-font-plus').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setFontSize(currentFont + STEP);
+    });
+
+    document.getElementById('btn-font-minus').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setFontSize(currentFont - STEP);
+    });
+
+    /* ===== 5. Озвучка ===== */
+    const btnSpeak = document.getElementById('btn-speak');
+    let isSpeaking = false;
+    let voiceStarted = false;
+    let hintShown = false;
+
+    function buildSpeakText() {
+      const name = guestNameEl.textContent.trim();
+      const greeting = greetingLine.textContent.trim(); 
+      const intro = isPriest ? `Дорогой ${name}. ` : `${greeting} ${name}. `;
+      
+      const invitation = document.getElementById('invitation-text').innerText;
+      const details = document.querySelector('.details').innerText;
+      const confirm = 'Будем признательны, если Вы подтвердите своё присутствие до 15 декабря.';
+      return intro + invitation + ' ' + details + ' ' + confirm;
+    }
+
+    function pickRussianVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      const ruVoices = voices.filter(v => v.lang === 'ru-RU' || v.lang.startsWith('ru'));
+      if (ruVoices.length === 0) return null;
+
+      const preferredNames = ['Milena', 'Google русский', 'Microsoft Irina', 'Microsoft Svetlana', 'Yuri', 'Russian'];
+      for (const name of preferredNames) {
+        const found = ruVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+        if (found) return found;
+      }
+      return ruVoices[0];
+    }
+
+    function speakInvitation() {
+      if (!('speechSynthesis' in window)) {
+        alert('К сожалению, браузер не поддерживает озвучку.');
+        return;
+      }
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        btnSpeak.textContent = '🔊 Прослушать';
+        return;
+      }
+
+      const text = buildSpeakText();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU';
+      utterance.rate = 0.9;
+      utterance.pitch = 1.05;
+      utterance.volume = 1;
+
+      const ruVoice = pickRussianVoice();
+      if (ruVoice) utterance.voice = ruVoice;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        voiceStarted = true;
+        btnSpeak.textContent = '⏸️ Остановить';
+        removeHint();
+      };
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        btnSpeak.textContent = '🔊 Прослушать';
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        btnSpeak.textContent = '🔊 Прослушать';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* ===== 6. Подсказка на весь экран ===== */
+    function showHint() {
+      if (hintShown || document.getElementById('voice-hint')) return;
+      hintShown = true;
+
+      const hint = document.createElement('div');
+      hint.id = 'voice-hint';
+      hint.innerHTML = `<div class="hint-icon">👆</div><div>Коснитесь экрана,<br>чтобы услышать приглашение</div>`;
+      hint.addEventListener('click', () => { removeHint(); speakInvitation(); });
+      document.body.appendChild(hint);
+    }
+
+    function removeHint() {
+      const hint = document.getElementById('voice-hint');
+      if (hint) hint.remove();
+    }
+
+    /* ===== 7. Автозапуск в режиме voice=1 ===== */
+    function tryAutoSpeak() {
+      try { speakInvitation(); } catch (e) {}
+      setTimeout(() => { if (!voiceStarted) showHint(); }, 500);
+    }
+
+    if (autoVoice && 'speechSynthesis' in window) {
+      if (window.speechSynthesis.getVoices().length === 0) {
+        let started = false;
+        window.speechSynthesis.onvoiceschanged = () => {
+          if (!started) { started = true; tryAutoSpeak(); }
+        };
+        setTimeout(() => {
+          if (!started) { started = true; tryAutoSpeak(); }
+        }, 1200);
+      } else {
+        tryAutoSpeak();
+      }
+    }
+
+    /* ===== 8. Любое касание экрана запускает озвучку ===== */
+    if (autoVoice) {
+      document.body.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button')) return;
+        if (isSpeaking) return;
+        if (document.getElementById('voice-hint')) return;
+        speakInvitation();
+      }, { passive: true });
+    }
+
+    btnSpeak.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakInvitation();
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => { pickRussianVoice(); };
+    }
+
+    /* ===== 9. Фильтрация вариантов ответа ===== */
+    const guestType = params.get('type');
+    const groupSingle = document.querySelector('.options-group[data-group="single"]');
+    const groupFamily = document.querySelector('.options-group[data-group="family"]');
+    const partialNamesBox = document.getElementById('partial-names-box');
+    const radioPartial = document.getElementById('radio-family-partial');
+
+    if (isPriest || guestType === 'single') {
+      if (groupSingle) groupSingle.classList.add('active');
+      if (groupFamily) groupFamily.classList.remove('active');
+    } else if (guestType === 'family') {
+      if (groupFamily) groupFamily.classList.add('active');
+      if (groupSingle) groupSingle.classList.remove('active');
+    } else {
+      if (groupSingle) groupSingle.classList.add('active');
+      if (groupFamily) groupFamily.classList.add('active');
+    }
+
+    if (radioPartial && partialNamesBox) {
+      const allRadios = document.querySelectorAll('input[name="attendance"]');
+      allRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          if (e.target.value === 'Придём, но не все') {
+            partialNamesBox.style.display = 'block';
+            document.getElementById('who-is-coming').focus();
+          } else {
+            partialNamesBox.style.display = 'none';
+            document.getElementById('who-is-coming').value = '';
+          }
+        });
+      });
+    }
+
+    /* ===== 10. Анимация открытия конверта ===== */
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const envelope = document.querySelector('.envelope');
+    const invitationCard = document.getElementById('invitation-card');
+
+    if (autoVoice) {
+      if (envelopeOverlay) envelopeOverlay.style.display = 'none';
+      if (invitationCard) invitationCard.classList.add('visible');
+    } else if (envelopeWrapper) {
+      envelopeWrapper.addEventListener('click', () => {
+        envelope.classList.add('open');
+        setTimeout(() => {
+          envelopeOverlay.classList.add('opened');
+          invitationCard.classList.add('visible');
+        }, 800);
+      });
+    }
+  </script>
+</body>
+</html>
