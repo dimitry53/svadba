@@ -611,7 +611,7 @@
     const autoVoice = params.get('voice') === '1';
 
     /* ===== 1. Подстановка имени и умное обращение ===== */
-    const guestNameEl = document.getElementById('guest-name');
+        const guestNameEl = document.getElementById('guest-name');
     const greetingLine = document.getElementById('greeting-line');
     let isPriest = false;
 
@@ -620,17 +620,25 @@
     if (rawName && rawName.trim()) {
       const safeName = rawName.trim().replace(/[<>]/g, '');
       guestNameEl.textContent = safeName;
+      
+      const nameLower = safeName.toLowerCase();
 
-      if (safeName.toLowerCase().startsWith('отец')) {
+      // 1. Если это пара (Отец Анатолий и Матушка Жанна, Ксения и Сергей и т.д.)
+      if (nameLower.includes(' и ')) {
+        greetingLine.textContent = 'Дорогие';
+      }
+      // 2. Если это священник
+      else if (nameLower.startsWith('отец')) {
         isPriest = true;
         greetingLine.textContent = 'Дорогой';
       } 
+      // 3. Если передан кастомный greet в ссылке (?greet=...)
       else if (customGreeting) {
         greetingLine.textContent = customGreeting;
       } 
+      // 4. Обычные гости (определяем пол)
       else {
-        const nameLower = safeName.toLowerCase();
-        const femaleNames = ['елена', 'елизавета', 'анна', 'мария', 'ира', 'лариса', 'алла', 'лина', 'ксения'];
+        const femaleNames = ['елена', 'елизавета', 'анна', 'мария', 'ира', 'лариса', 'алла', 'лина', 'ксения', 'любовь'];
         const isFemale = femaleNames.some(fName => nameLower.includes(fName));
         
         if (nameLower.includes('семья')) {
