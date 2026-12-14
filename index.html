@@ -578,7 +578,7 @@
 
     <div class="details">
       <p><strong>Дата:</strong> 15 января 2027 года</p>
-      <p><strong>Время:</strong> 13:10 — сбор гостей,</p>
+      <p><strong>Время:</strong> 13:10 — сбор гостей у загса,</p>
       <p>13:40 - 14:00 — церемония,</p>
       <p>15:00 — венчание,</p>
       <p>15:40 — трапезная</p>
@@ -587,68 +587,10 @@
     </div>
 
     <p class="invitation-text" style="text-align:center;">
-     Если Вы решили подумать, будем признательны, если Вы подтвердите своё присутствие до 16 декабря.
+     Если Вы решили подумать, будем признательны, если Вы подтвердите своё присутствие до 20 декабря.
     </p>
 
-    <!-- Форма подтверждения -->
-    <div class="rsvp-form">
-      <h2>Подтвердите присутствие</h2>
-      <p>Пожалуйста, выберите один из вариантов:</p>
-
-      <form action="https://formspree.io/f/xnpdrypd" method="POST" id="rsvp-form-element">
-        <input type="hidden" name="guest_name" id="rsvp-guest-name" value="">
-
-        <div class="rsvp-options" id="rsvp-options-container">
-          
-          <div class="options-group" data-group="single">
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Приду один/одна">
-              <span>Приду</span>
-            </label>
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Не приду">
-              <span>Не приду</span>
-            </label>
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Подумаю">
-              <span>Подумаю</span>
-            </label>
-          </div>
-
-          <div class="options-group" data-group="family">
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Придём всей семьёй" id="radio-family-all">
-              <span>Придём</span>
-            </label>
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Придём, но не все" id="radio-family-partial">
-              <span>Придём, но не все</span>
-            </label>
-            <div class="partial-names" id="partial-names-box" style="display: none; margin-bottom: 0.75rem;">
-              <input type="text" name="who_is_coming" id="who-is-coming" placeholder="Напишите, кто именно придёт..." style="width: 100%; padding: 0.8rem; border: 1px solid #dbe6d9; border-radius: 0.5rem; font-family: inherit; font-size: 1rem;">
-            </div>
-            
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Не придём">
-              <span>Не придём</span>
-            </label>
-            <label class="rsvp-option">
-              <input type="radio" name="attendance" value="Подумаем">
-              <span>Подумаем</span>
-            </label>
-          </div>
-
-        </div>
-
-        <button type="submit" class="btn-submit">Отправить ответ</button>
-      </form>
-      
-      <div id="thank-you-message" style="display: none; text-align: center; padding: 2rem 0;">
-        <div style="font-size: 4rem; margin-bottom: 1rem;">💌</div>
-        <h2 style="color: #5a7a52; font-size: 1.5rem; margin-bottom: 0.5rem;">Спасибо!</h2>
-        <p style="font-size: 1.1rem; color: #3a2e2a;">Мы получили ваш ответ. Будем с нетерпением ждать встречи!</p>
-      </div>
-    </div>
+    
 
     <div class="controls">
       <button class="btn-speak" id="btn-speak" aria-label="Прослушать приглашение">
